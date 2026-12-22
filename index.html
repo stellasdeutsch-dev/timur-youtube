@@ -480,6 +480,7 @@ a.bk{text-decoration:none;color:inherit;transition:background .25s,padding .25s}
 @media (hover:hover){.ld{transition:box-shadow .25s}.ld:hover{box-shadow:0 0 0 2px var(--bl-l),var(--sh)}}
 .faq p a,.fin .links a{white-space:nowrap}
 </style>
+<style>.tv{grid-template-columns:1fr}@media(min-width:760px){.feedst{grid-template-columns:1fr 1fr}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol></svg>
@@ -523,7 +524,6 @@ a.bk{text-decoration:none;color:inherit;transition:background .25s,padding .25s}
     <p class="lede c">Я Тимур, из Казахстана. Живу и учусь в Анталии.</p>
     <div class="tv" id="tv">
       <div class="feedst"><div class="vc"><img src="media/e-thinking.webp" alt=""><div>Забывал слова<span>выучил и потерял</span></div></div><div class="vc"><img src="media/e-monocle.webp" alt=""><div>Путался в суффиксах<span>какой за каким?</span></div></div><div class="vc"><img src="media/e-speaker.webp" alt=""><div>Молчал<span>турки говорили быстро</span></div></div><div class="vc"><img src="media/e-sunglasses.webp" alt=""><div>Дошёл до C1<span>сам, с самого нуля</span></div></div></div>
-      <img class="hostph tall" src="media/timur.webp" width="720" height="960" alt="Тимур на набережной" loading="lazy">
     </div>
     <p class="punchl" id="punch">Видео не напомнит слово через три дня. Карточка напомнит.</p>
   </div>
@@ -711,7 +711,6 @@ function xInit(){
     // путь ведущего: остановки влетают за прокруткой, фото едет навстречу
     var tv = G.timeline({scrollTrigger:{trigger:'#tv', start:'top 88%', end:'top 22%', scrub:.4}});
     $$('.vc').forEach(function(v,i){ tv.from(v, {xPercent:i%2?-115:115, rotation:i%2?-14:14, duration:1, ease:'power2.out'}, i*.8); });
-    G.fromTo('.hostph', {y:60, rotation:4}, {y:0, rotation:-1.5, ease:'none', scrollTrigger:{trigger:'.hostph', start:'top bottom', end:'center 55%', scrub:.4}});
     // фраза проявляется по словам
     var pw = ST ? new SplitText('#punch', {type:'words'}).words : ['#punch'];
     G.from(pw, {opacity:.16, stagger:.2, ease:'none', scrollTrigger:{trigger:'#punch', start:'top 86%', end:'top 52%', scrub:true}});
